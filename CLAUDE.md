@@ -14,8 +14,8 @@ Currently active pipeline: `mirrorbooth_retrieval` — shader/style retrieval fo
 go.work                             # Go workspace (orchestrator + pkg)
 
 orchestrator/
-  mirrorbooth/                      # Go HTTP server — MirrorBooth orchestration entry point
-  internal/
+  cmd/mirrorbooth/                  # Go HTTP server — MirrorBooth orchestration entry point
+  internal/                         # cache/shader_cache.go, pipelines/mirrorbooth.go
 
 pkg/
   go.mod                            # Shared Go types
@@ -54,7 +54,7 @@ python -m uvicorn server:app --host 0.0.0.0 --port 8095
 
 ```bash
 cd orchestrator
-go build ./mirrorbooth/...
+go build -o mirrorbooth ./cmd/mirrorbooth
 ./mirrorbooth
 ```
 
